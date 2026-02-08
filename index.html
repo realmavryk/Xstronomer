@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xstronomer - Global Events Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-top">
+                <div>
+                    <div class="site-title">XSTRONOMER</div>
+                    <div class="site-subtitle">Global Events · Markets · Intelligence</div>
+                </div>
+                <button class="admin-btn" onclick="openAdmin()">⚙️ Admin</button>
+            </div>
+            <div class="live-indicator">
+                <span class="pulse"></span>
+                <span>Live Updates</span>
+                <span class="last-update" id="lastUpdate"></span>
+            </div>
+        </header>
+
+        <!-- Search -->
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="> search events, markets, topics...">
+        </div>
+
+        <!-- Breaking News -->
+        <div id="breakingNews" class="breaking" style="display: none;">
+            <div class="breaking-label">● Breaking</div>
+            <h2 id="breakingTitle"></h2>
+            <div class="breaking-meta" id="breakingMeta"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-category="all">All</button>
+            <button class="tab" data-category="business">Markets</button>
+            <button class="tab" data-category="technology">Technology</button>
+            <button class="tab" data-category="general">Global</button>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- News Feed -->
+            <div class="news-section">
+                <h3>Latest Events</h3>
+                <div id="newsContainer">
+                    <div class="loading">Loading news...</div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div>
+                <!-- Market Ticker -->
+                <div class="market-ticker">
+                    <h3>Markets</h3>
+                    <div id="marketContainer">
+                        <div class="loading">Loading markets...</div>
+                    </div>
+                </div>
+
+                <!-- Crypto Ticker -->
+                <div class="market-ticker" style="margin-top: 20px;">
+                    <h3>Crypto</h3>
+                    <div id="cryptoContainer">
+                        <div class="loading">Loading crypto...</div>
+                    </div>
+                </div>
+
+                <!-- X Feed Placeholder -->
+                <div class="x-feed">
+                    <h3>Expert Insights</h3>
+                    <div class="x-post">
+                        <div class="x-content" style="color: #6b7280; font-style: italic;">
+                            Configure Twitter feeds in Admin panel
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Panel</h2>
+                <span class="close" onclick="closeAdmin()">&times;</span>
+            </div>
+            
+            <div class="admin-section">
+                <h3>API Keys</h3>
+                <p class="admin-help">Get your free API keys from the respective services:</p>
+                
+                <div class="input-group">
+                    <label>NewsAPI Key</label>
+                    <input type="text" id="newsApiKey" placeholder="Get from newsapi.org (free tier)">
+                    <a href="https://newsapi.org/register" target="_blank" class="api-link">Get Free Key →</a>
+                </div>
+
+                <div class="input-group">
+                    <label>Alpha Vantage Key</label>
+                    <input type="text" id="alphaVantageKey" placeholder="Get from alphavantage.co (free tier)">
+                    <a href="https://www.alphavantage.co/support/#api-key" target="_blank" class="api-link">Get Free Key →</a>
+                </div>
+
+                <p class="admin-note">Note: CoinGecko (crypto) requires no API key</p>
+            </div>
+
+            <div class="admin-section">
+                <h3>News Sources</h3>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" class="news-source" value="bbc-news" checked> BBC News</label>
+                    <label><input type="checkbox" class="news-source" value="reuters" checked> Reuters</label>
+                    <label><input type="checkbox" class="news-source" value="bloomberg" checked> Bloomberg</label>
+                    <label><input type="checkbox" class="news-source" value="the-wall-street-journal" checked> Wall Street Journal</label>
+                    <label><input type="checkbox" class="news-source" value="financial-times" checked> Financial Times</label>
+                    <label><input type="checkbox" class="news-source" value="associated-press" checked> Associated Press</label>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>Auto-Refresh Settings</h3>
+                <div class="input-group">
+                    <label>Refresh Interval (minutes)</label>
+                    <select id="refreshInterval">
+                        <option value="1">1 minute</option>
+                        <option value="5" selected>5 minutes</option>
+                        <option value="10">10 minutes</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="60">60 minutes</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
